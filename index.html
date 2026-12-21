@@ -3,191 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сәттілікке қадам — Инвестициялық платформа</title>
+  <title>Сәттілікке қадам</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 min-h-screen">
 
-  <!-- ================= БАСТЫ БЕТ ================= -->
+  <!-- HEADER (барлық бетте бірдей) -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">СҚ</div>
+        <span class="text-base md:text-xl font-bold text-gray-800">Сәттілікке қадам</span>
+      </div>
+      <button onclick="toggleMenu()" class="text-gray-700 text-3xl font-bold px-3 py-1 border rounded-lg">☰</button>
+    </div>
+
+    <!-- МӘЗІР -->
+    <div id="mobileMenu" style="display:none;" class="bg-white border-t px-4 py-4 space-y-3">
+      <a href="#" onclick="goHome(); toggleMenu(); return false;" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">🏠 Басты бет</a>
+      <a href="#businesses" onclick="toggleMenu()" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">📋 Бизнес түрлері</a>
+      <button onclick="openRegister(); toggleMenu();" class="w-full bg-emerald-600 text-white font-semibold py-3 rounded-lg">✍️ Тіркелу</button>
+      <button onclick="openLogin(); toggleMenu();" class="w-full border border-emerald-600 text-emerald-700 font-semibold py-3 rounded-lg">🔑 Кіру</button>
+    </div>
+  </header>
+
+  <!-- БАСТЫ БЕТ -->
   <div id="homePage">
-
-    <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2 cursor-pointer" onclick="showHome()">
-          <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">СҚ</div>
-          <span class="text-base md:text-xl font-bold text-gray-800">Сәттілікке қадам</span>
-        </div>
-        <button onclick="toggleMenu()" class="text-gray-700 text-3xl font-bold px-2">☰</button>
-      </div>
-
-      <!-- Ашылатын мәзір -->
-      <div id="mobileMenu" class="hidden bg-white border-t px-4 py-4 space-y-3">
-        <a href="#" onclick="showHome(); toggleMenu()" class="block text-gray-700 hover:text-emerald-600 font-medium">Басты бет</a>
-        <a href="#businesses" onclick="toggleMenu()" class="block text-gray-700 hover:text-emerald-600 font-medium">Бизнес түрлері</a>
-        <button onclick="openRegister(); toggleMenu()" class="w-full bg-emerald-600 text-white font-semibold py-2.5 rounded-lg hover:bg-emerald-700">Тіркелу</button>
-        <button onclick="openLogin()" class="w-full border border-emerald-600 text-emerald-700 font-semibold py-2.5 rounded-lg">Кіру</button>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-14 md:py-20">
+    <section class="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-14">
       <div class="max-w-6xl mx-auto px-4 text-center">
-        <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">Бизнес идеяңызға инвестиция табыңыз</h1>
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">Бизнес идеяңызға инвестиция табыңыз</h1>
         <p class="text-emerald-100 text-base md:text-lg max-w-2xl mx-auto mb-8">
           Қазақстандағы кәсіпкерлер мен инвесторларды байланыстыратын платформа.
-          Пайда үлесі (Profit Share) моделі негізінде.
         </p>
-        <div class="flex flex-wrap gap-3 justify-center">
-          <a href="#businesses" class="bg-white text-emerald-700 font-semibold px-6 py-3 rounded-lg hover:bg-emerald-50 transition">Бизнес түрлерін көру</a>
-          <button onclick="openRegister()" class="border border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-emerald-500 transition">Тіркелу</button>
-        </div>
+        <button onclick="openRegister()" class="bg-white text-emerald-700 font-semibold px-6 py-3 rounded-lg">Тіркелу</button>
       </div>
     </section>
 
-    <!-- Статистика -->
-    <section class="max-w-6xl mx-auto px-4 -mt-6 md:-mt-8">
-      <div class="bg-white rounded-xl shadow-md grid grid-cols-3 divide-x divide-gray-100">
-        <div class="p-4 md:p-6 text-center">
-          <p class="text-xl md:text-3xl font-bold text-emerald-600">5</p>
-          <p class="text-gray-500 text-xs md:text-sm mt-1">Бизнес бағыты</p>
-        </div>
-        <div class="p-4 md:p-6 text-center">
-          <p class="text-xl md:text-3xl font-bold text-emerald-600">7.7 млн ₸</p>
-          <p class="text-gray-500 text-xs md:text-sm mt-1">Жиналған қаражат</p>
-        </div>
-        <div class="p-4 md:p-6 text-center">
-          <p class="text-xl md:text-3xl font-bold text-emerald-600">24</p>
-          <p class="text-gray-500 text-xs md:text-sm mt-1">Инвестор</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Бизнес түрлері -->
-    <section id="businesses" class="max-w-6xl mx-auto px-4 py-12">
+    <section id="businesses" class="max-w-6xl mx-auto px-4 py-10">
       <h2 class="text-2xl font-bold text-gray-800 mb-2">Бизнес бағыттары</h2>
-      <p class="text-gray-500 mb-8">Қай салаға инвестиция салғыңыз келеді? Таңдаңыз:</p>
+      <p class="text-gray-500 mb-6">Қай салаға инвестиция салғыңыз келеді?</p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- 1: Мейрамхана -->
-        <div onclick="showDetail('restaurant')" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden cursor-pointer">
+        <div onclick="showDetail('restaurant')" class="bg-white rounded-xl shadow-sm hover:shadow-lg overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" class="w-full h-48 object-cover" alt="Мейрамхана">
           <div class="p-5">
             <h3 class="text-lg font-bold text-gray-800">Мейрамхана және кафе</h3>
-            <p class="text-gray-500 text-sm mt-1">Табысты мейрамхана бизнесіне инвестиция салыңыз</p>
-            <p class="text-emerald-600 font-semibold text-sm mt-3">Толығырақ →</p>
+            <p class="text-emerald-600 font-semibold text-sm mt-2">Толығырақ →</p>
           </div>
         </div>
 
-        <!-- 2: Қонақүй -->
-        <div onclick="showDetail('hotel')" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden cursor-pointer">
+        <div onclick="showDetail('hotel')" class="bg-white rounded-xl shadow-sm hover:shadow-lg overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600" class="w-full h-48 object-cover" alt="Қонақүй">
           <div class="p-5">
             <h3 class="text-lg font-bold text-gray-800">Қонақүй және хостел</h3>
-            <p class="text-gray-500 text-sm mt-1">Туризм мен қонақжайлылық саласы</p>
-            <p class="text-emerald-600 font-semibold text-sm mt-3">Толығырақ →</p>
+            <p class="text-emerald-600 font-semibold text-sm mt-2">Толығырақ →</p>
           </div>
         </div>
 
-        <!-- 3: Мал шаруашылығы -->
-        <div onclick="showDetail('livestock')" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden cursor-pointer">
+        <div onclick="showDetail('livestock')" class="bg-white rounded-xl shadow-sm hover:shadow-lg overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600" class="w-full h-48 object-cover" alt="Мал шаруашылығы">
           <div class="p-5">
             <h3 class="text-lg font-bold text-gray-800">Мал шаруашылығы және бордақылау</h3>
-            <p class="text-gray-500 text-sm mt-1">Ет өндірісі мен бордақылау кешендері</p>
-            <p class="text-emerald-600 font-semibold text-sm mt-3">Толығырақ →</p>
+            <p class="text-emerald-600 font-semibold text-sm mt-2">Толығырақ →</p>
           </div>
         </div>
 
-        <!-- 4: Егін шаруашылығы -->
-        <div onclick="showDetail('farming')" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden cursor-pointer">
+        <div onclick="showDetail('farming')" class="bg-white rounded-xl shadow-sm hover:shadow-lg overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" class="w-full h-48 object-cover" alt="Егін шаруашылығы">
           <div class="p-5">
             <h3 class="text-lg font-bold text-gray-800">Егін шаруашылығы</h3>
-            <p class="text-gray-500 text-sm mt-1">Астық, көкөніс және жеміс өсіру</p>
-            <p class="text-emerald-600 font-semibold text-sm mt-3">Толығырақ →</p>
+            <p class="text-emerald-600 font-semibold text-sm mt-2">Толығырақ →</p>
           </div>
         </div>
 
-        <!-- 5: Ауыл шаруашылығы -->
-        <div onclick="showDetail('agriculture')" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden cursor-pointer">
+        <div onclick="showDetail('agriculture')" class="bg-white rounded-xl shadow-sm hover:shadow-lg overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600" class="w-full h-48 object-cover" alt="Ауыл шаруашылығы">
           <div class="p-5">
             <h3 class="text-lg font-bold text-gray-800">Ауыл шаруашылығы</h3>
-            <p class="text-gray-500 text-sm mt-1">Ауыл шаруашылығының барлық түрлері</p>
-            <p class="text-emerald-600 font-semibold text-sm mt-3">Толығырақ →</p>
+            <p class="text-emerald-600 font-semibold text-sm mt-2">Толығырақ →</p>
           </div>
         </div>
 
-        <!-- 6: Басқа бизнес -->
-        <div onclick="showDetail('other')" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden cursor-pointer">
+        <div onclick="showDetail('other')" class="bg-white rounded-xl shadow-sm hover:shadow-lg overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" class="w-full h-48 object-cover" alt="Басқа бизнес">
           <div class="p-5">
             <h3 class="text-lg font-bold text-gray-800">Басқа да бизнес жобалар</h3>
-            <p class="text-gray-500 text-sm mt-1">Басқа да табысты бизнес идеялар</p>
-            <p class="text-emerald-600 font-semibold text-sm mt-3">Толығырақ →</p>
+            <p class="text-emerald-600 font-semibold text-sm mt-2">Толығырақ →</p>
           </div>
         </div>
-
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t mt-8">
-      <div class="max-w-6xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
-        <p>© 2025 Сәттілікке қадам. Барлық құқықтар қорғалған.</p>
-        <p class="mt-2 text-xs">Ескерту: Платформа пайдаға кепілдік бермейді. Инвестициялық шешімдерді өзіңіз қабылдаңыз.</p>
-      </div>
-    </footer>
   </div>
 
-  <!-- ================= ЕКІНШІ БЕТ (БИЗНЕС ТУРАЛЫ) ================= -->
-  <div id="detailPage" class="hidden">
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        <button onclick="showHome()" class="text-emerald-600 font-semibold">← Артқа</button>
-        <span class="text-lg font-bold text-gray-800">Сәттілікке қадам</span>
-        <div class="w-10"></div>
-      </div>
-    </header>
-
+  <!-- ЕКІНШІ БЕТ (БИЗНЕС ТУРАЛЫ) -->
+  <div id="detailPage" style="display:none;">
     <div class="max-w-4xl mx-auto px-4 py-8">
-      <img id="detailImage" src="" alt="" class="w-full h-64 md:h-80 object-cover rounded-xl shadow-md">
+      <img id="detailImage" src="" class="w-full h-64 md:h-80 object-cover rounded-xl shadow-md">
       <h1 id="detailTitle" class="text-2xl md:text-3xl font-bold text-gray-800 mt-6"></h1>
       <p id="detailDesc" class="text-gray-600 mt-3 text-lg"></p>
 
       <div class="bg-white rounded-xl shadow-sm p-6 mt-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Осы бағыттағы белсенді жобалар</h2>
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Осы бағыттағы жобалар</h2>
         <div id="detailProjects" class="space-y-4"></div>
       </div>
 
       <button onclick="openRegister()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-lg mt-6">
         Осы бағытқа инвестор болу
       </button>
+
+      <button onclick="goHome()" class="w-full border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg mt-3">
+        ← Басты бетке қайту
+      </button>
     </div>
   </div>
 
-  <!-- ================= ТІРКЕЛУ ТЕРЕЗЕСІ ================= -->
-  <div id="registerModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
+  <!-- ТІРКЕЛУ ТЕРЕЗЕСІ -->
+  <div id="registerModal" style="display:none;" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
     <div class="bg-white rounded-xl shadow-lg p-6 w-full max-w-md">
       <div class="flex justify-between items-center mb-4">
         <h2 class="text-xl font-bold text-gray-800">Тіркелу</h2>
-        <button onclick="closeRegister()" class="text-gray-400 text-2xl">×</button>
+        <button onclick="closeRegister()" class="text-gray-400 text-3xl leading-none">×</button>
       </div>
-
       <form onsubmit="handleRegister(event)" class="space-y-4">
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">Атыңыз</label>
-          <input type="text" id="regName" required placeholder="Асқар Асқаров" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="text" id="regName" required placeholder="Асқар Асқаров" class="w-full border border-gray-300 rounded-lg px-3 py-2">
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">Телефон нөміріңіз</label>
-          <input type="tel" id="regPhone" required placeholder="+7 700 123 45 67" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="tel" id="regPhone" required placeholder="+7 700 123 45 67" class="w-full border border-gray-300 rounded-lg px-3 py-2">
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">Қай бизнеске инвестор болғыңыз келеді?</label>
-          <select id="regBusiness" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <select id="regBusiness" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
             <option value="">Таңдаңыз...</option>
             <option value="restaurant">Мейрамхана және кафе</option>
             <option value="hotel">Қонақүй және хостел</option>
@@ -197,35 +145,32 @@
             <option value="other">Басқа да бизнес жобалар</option>
           </select>
         </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">
-          Тіркелу
-        </button>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">Тіркелу</button>
       </form>
     </div>
   </div>
 
-  <!-- ================= КІРУ ТЕРЕЗЕСІ (қарапайым) ================= -->
-  <div id="loginModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
+  <!-- КІРУ ТЕРЕЗЕСІ -->
+  <div id="loginModal" style="display:none;" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
     <div class="bg-white rounded-xl shadow-lg p-6 w-full max-w-md">
       <div class="flex justify-between items-center mb-4">
         <h2 class="text-xl font-bold text-gray-800">Кіру</h2>
-        <button onclick="closeLogin()" class="text-gray-400 text-2xl">×</button>
+        <button onclick="closeLogin()" class="text-gray-400 text-3xl leading-none">×</button>
       </div>
-      <p class="text-gray-500 text-sm mb-4">Телефон нөміріңізбен кіріңіз</p>
       <form onsubmit="handleLogin(event)" class="space-y-4">
-        <input type="tel" id="loginPhone" required placeholder="+7 700 123 45 67" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <input type="tel" id="loginPhone" required placeholder="+7 700 123 45 67" class="w-full border border-gray-300 rounded-lg px-3 py-2">
         <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">Кіру</button>
       </form>
     </div>
   </div>
 
   <script>
-    // ============ БИЗНЕС ТУРАЛЫ ДЕРЕКТЕР ============
+    // БИЗНЕС ДЕРЕКТЕРІ
     const businessData = {
       restaurant: {
         title: "Мейрамхана және кафе",
         image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200",
-        desc: "Қазақстанда мейрамхана бизнесі — табысты әрі сұранысқа ие сала. Дұрыс орналасқан жер, сапалы ас және жақсы қызмет көрсету арқылы тұрақты пайда табуға болады.",
+        desc: "Қазақстанда мейрамхана бизнесі табысты әрі сұранысқа ие. Дұрыс орналасқан жер, сапалы ас және жақсы қызмет көрсету арқылы тұрақты пайда табуға болады.",
         projects: [
           { name: "Алматыдағы жаңа мейрамхана", raised: "3.2 млн ₸", goal: "5.0 млн ₸", percent: 64 },
           { name: "Астанадағы кафе", raised: "1.0 млн ₸", goal: "2.5 млн ₸", percent: 40 }
@@ -234,7 +179,7 @@
       hotel: {
         title: "Қонақүй және хостел",
         image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200",
-        desc: "Туризм дамып келе жатқан Қазақстанда қонақүй және хостел бизнесі жақсы табыс әкеледі. Студенттер, жұмысшылар және туристер үшін сұраныс жоғары.",
+        desc: "Туризм дамып келе жатқан Қазақстанда қонақүй және хостел бизнесі жақсы табыс әкеледі.",
         projects: [
           { name: "Хостел Қарағандыда", raised: "3.0 млн ₸", goal: "3.0 млн ₸", percent: 100 }
         ]
@@ -250,7 +195,7 @@
       farming: {
         title: "Егін шаруашылығы",
         image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
-        desc: "Астық, көкөніс, жеміс өсіру — маусымдық болса да, жоғары пайда әкелетін бизнес. Жер телімі мен техника қажет.",
+        desc: "Астық, көкөніс, жеміс өсіру — жоғары пайда әкелетін бизнес.",
         projects: [
           { name: "Бидай егісі", raised: "2.0 млн ₸", goal: "6.0 млн ₸", percent: 33 }
         ]
@@ -258,7 +203,7 @@
       agriculture: {
         title: "Ауыл шаруашылығы",
         image: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1200",
-        desc: "Ауыл шаруашылығының барлық түрлері: құс шаруашылығы, сүт өндірісі, бақша шаруашылығы және т.б.",
+        desc: "Ауыл шаруашылығының барлық түрлері: құс шаруашылығы, сүт өндірісі, бақша шаруашылығы.",
         projects: [
           { name: "Құс фабрикасы", raised: "0.8 млн ₸", goal: "4.0 млн ₸", percent: 20 }
         ]
@@ -273,28 +218,31 @@
       }
     };
 
-    // ============ ФУНКЦИЯЛАР ============
     function toggleMenu() {
-      document.getElementById("mobileMenu").classList.toggle("hidden");
+      const menu = document.getElementById("mobileMenu");
+      if (menu.style.display === "none" || menu.style.display === "") {
+        menu.style.display = "block";
+      } else {
+        menu.style.display = "none";
+      }
     }
 
     function openRegister() {
-      document.getElementById("registerModal").classList.remove("hidden");
+      document.getElementById("registerModal").style.display = "flex";
     }
     function closeRegister() {
-      document.getElementById("registerModal").classList.add("hidden");
+      document.getElementById("registerModal").style.display = "none";
     }
-
     function openLogin() {
-      document.getElementById("loginModal").classList.remove("hidden");
+      document.getElementById("loginModal").style.display = "flex";
     }
     function closeLogin() {
-      document.getElementById("loginModal").classList.add("hidden");
+      document.getElementById("loginModal").style.display = "none";
     }
 
-    function showHome() {
-      document.getElementById("homePage").classList.remove("hidden");
-      document.getElementById("detailPage").classList.add("hidden");
+    function goHome() {
+      document.getElementById("homePage").style.display = "block";
+      document.getElementById("detailPage").style.display = "none";
       window.scrollTo(0, 0);
     }
 
@@ -306,21 +254,24 @@
       document.getElementById("detailTitle").innerText = data.title;
       document.getElementById("detailDesc").innerText = data.desc;
 
-      const projectsHtml = data.projects.map(p => `
-        <div class="border rounded-lg p-4">
-          <p class="font-semibold text-gray-800">${p.name}</p>
-          <p class="text-sm text-gray-500">Жиналған: ${p.raised} / Мақсат: ${p.goal}</p>
-          <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
-            <div class="bg-emerald-500 h-2 rounded-full" style="width: ${p.percent}%"></div>
+      let html = "";
+      for (let i = 0; i < data.projects.length; i++) {
+        const p = data.projects[i];
+        html += `
+          <div class="border rounded-lg p-4">
+            <p class="font-semibold text-gray-800">${p.name}</p>
+            <p class="text-sm text-gray-500">Жиналған: ${p.raised} / Мақсат: ${p.goal}</p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div class="bg-emerald-500 h-2 rounded-full" style="width: ${p.percent}%"></div>
+            </div>
+            <p class="text-emerald-600 font-semibold text-sm mt-1">${p.percent}%</p>
           </div>
-          <p class="text-emerald-600 font-semibold text-sm mt-1">${p.percent}%</p>
-        </div>
-      `).join("");
+        `;
+      }
+      document.getElementById("detailProjects").innerHTML = html;
 
-      document.getElementById("detailProjects").innerHTML = projectsHtml;
-
-      document.getElementById("homePage").classList.add("hidden");
-      document.getElementById("detailPage").classList.remove("hidden");
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("detailPage").style.display = "block";
       window.scrollTo(0, 0);
     }
 
@@ -329,13 +280,7 @@
       const name = document.getElementById("regName").value;
       const phone = document.getElementById("regPhone").value;
       const business = document.getElementById("regBusiness").value;
-
-      // Уақытша сақтау (браузерде)
-      const investors = JSON.parse(localStorage.getItem("investors") || "[]");
-      investors.push({ name, phone, business, date: new Date().toISOString() });
-      localStorage.setItem("investors", JSON.stringify(investors));
-
-      alert(`Рақмет, ${name}! Сіз тіркелдіңіз.\nТелефон: ${phone}\nТаңдаған бизнес: ${business}`);
+      alert("Рақмет, " + name + "! Сіз тіркелдіңіз.\nТелефон: " + phone + "\nБизнес: " + business);
       closeRegister();
       e.target.reset();
     }
@@ -343,7 +288,7 @@
     function handleLogin(e) {
       e.preventDefault();
       const phone = document.getElementById("loginPhone").value;
-      alert(`Кіру сәтті! Телефон: ${phone}`);
+      alert("Кіру сәтті! Телефон: " + phone);
       closeLogin();
       e.target.reset();
     }
