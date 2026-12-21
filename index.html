@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сәттілікке қадам — Инвестициялық платформа</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">СҚ</div>
+        <span class="text-base md:text-xl font-bold text-gray-800">Сәттілікке қадам</span>
+      </div>
+      <nav class="hidden md:flex gap-6 text-gray-600 text-sm">
+        <a href="#" class="hover:text-emerald-600">Басты бет</a>
+        <a href="#projects" class="hover:text-emerald-600">Жобалар</a>
+        <a href="#" class="hover:text-emerald-600">Тіркелу</a>
+        <a href="#" class="hover:text-emerald-600">Кіру</a>
+      </nav>
+      <button class="md:hidden text-gray-600 text-2xl">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+        Бизнес идеяңызға инвестиция табыңыз
+      </h1>
+      <p class="text-emerald-100 text-base md:text-lg max-w-2xl mx-auto mb-8">
+        Қазақстандағы кәсіпкерлер мен инвесторларды байланыстыратын платформа.
+        Пайда үлесі (Profit Share) моделі негізінде.
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a href="#projects" class="bg-white text-emerald-700 font-semibold px-6 py-3 rounded-lg hover:bg-emerald-50 transition">Жобаларды көру</a>
+        <a href="#" class="border border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-emerald-500 transition">Тіркелу</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Статистика -->
+  <section class="max-w-6xl mx-auto px-4 -mt-6 md:-mt-8">
+    <div class="bg-white rounded-xl shadow-md grid grid-cols-3 divide-x divide-gray-100">
+      <div class="p-4 md:p-6 text-center">
+        <p class="text-xl md:text-3xl font-bold text-emerald-600">3</p>
+        <p class="text-gray-500 text-xs md:text-sm mt-1">Белсенді жоба</p>
+      </div>
+      <div class="p-4 md:p-6 text-center">
+        <p class="text-xl md:text-3xl font-bold text-emerald-600">7.7 млн ₸</p>
+        <p class="text-gray-500 text-xs md:text-sm mt-1">Жиналған қаражат</p>
+      </div>
+      <div class="p-4 md:p-6 text-center">
+        <p class="text-xl md:text-3xl font-bold text-emerald-600">24</p>
+        <p class="text-gray-500 text-xs md:text-sm mt-1">Инвестор</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Жобалар -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">Белсенді жобалар</h2>
+    <p class="text-gray-500 mb-8">Қаржыландыруға ашық бизнес жобалар</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Жоба 1 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Мейрамхана" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-medium px-2 py-1 rounded">Мейрамхана және кафе</span>
+          <h3 class="text-lg font-bold text-gray-800 mt-2 mb-1">Алматыдағы жаңа мейрамхана</h3>
+          <p class="text-gray-500 text-sm mb-4">Қала орталығында заманауи форматтағы мейрамхана ашу. Үй-жай дайын, жабдық қажет.</p>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-gray-600">Жиналды</span>
+            <span class="font-semibold text-emerald-600">64%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+            <div class="bg-emerald-500 h-2 rounded-full" style="width: 64%"></div>
+          </div>
+          <div class="flex justify-between text-xs">
+            <div>
+              <p class="text-gray-400">Жиналған</p>
+              <p class="font-semibold text-gray-700">3.2 млн ₸</p>
+            </div>
+            <div class="text-right">
+              <p class="text-gray-400">Қалған</p>
+              <p class="font-semibold text-gray-700">1.8 млн ₸</p>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 mt-2">Мақсат: 5.0 млн ₸</p>
+        </div>
+      </div>
+
+      <!-- Жоба 2 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600" alt="Бордақылау" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-medium px-2 py-1 rounded">Мал шаруашылығы</span>
+          <h3 class="text-lg font-bold text-gray-800 mt-2 mb-1">Бордақылау кешені</h3>
+          <p class="text-gray-500 text-sm mb-4">100 бас ірі қараға арналған бордақылау алаңы. Жер телімі бар, қора құрылысы қажет.</p>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-gray-600">Жиналды</span>
+            <span class="font-semibold text-emerald-600">19%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+            <div class="bg-emerald-500 h-2 rounded-full" style="width: 19%"></div>
+          </div>
+          <div class="flex justify-between text-xs">
+            <div>
+              <p class="text-gray-400">Жиналған</p>
+              <p class="font-semibold text-gray-700">1.5 млн ₸</p>
+            </div>
+            <div class="text-right">
+              <p class="text-gray-400">Қалған</p>
+              <p class="font-semibold text-gray-700">6.5 млн ₸</p>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 mt-2">Мақсат: 8.0 млн ₸</p>
+        </div>
+      </div>
+
+      <!-- Жоба 3 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600" alt="Хостел" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-medium px-2 py-1 rounded">Қонақүй және хостел</span>
+          <h3 class="text-lg font-bold text-gray-800 mt-2 mb-1">Хостел Қарағандыда</h3>
+          <p class="text-gray-500 text-sm mb-4">Студенттер мен жұмысшыларға арналған 50 орындық хостел. Ғимарат жалға алынған.</p>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-gray-600">Жиналды</span>
+            <span class="font-semibold text-emerald-600">100%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+            <div class="bg-emerald-500 h-2 rounded-full" style="width: 100%"></div>
+          </div>
+          <div class="flex justify-between text-xs">
+            <div>
+              <p class="text-gray-400">Жиналған</p>
+              <p class="font-semibold text-gray-700">3.0 млн ₸</p>
+            </div>
+            <div class="text-right">
+              <p class="text-gray-400">Қалған</p>
+              <p class="font-semibold text-gray-700">0 ₸</p>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 mt-2">Мақсат: 3.0 млн ₸</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
+      <p>© 2025 Сәттілікке қадам. Барлық құқықтар қорғалған.</p>
+      <p class="mt-2 text-xs">Ескерту: Платформа пайдаға кепілдік бермейді. Инвестициялық шешімдерді өзіңіз қабылдаңыз.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
